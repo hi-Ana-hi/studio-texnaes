@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Workshops – Studio T</title>
-  <meta name="description" content="Workshops på Studio T, Vulkan i Oslo. Heels Workshop for nybegynnere lørdag 21. november." />
+  <meta name="description" content="Workshops på Studio T, Vulkan i Oslo. Nytt 6-ukers heels-kurs med Iryna Derkach etter nyttår. Datoer kommer snart." />
   <link rel="canonical" href="https://studio-texnaes.no/workshops" />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -45,36 +45,21 @@
           <button class="video-sound" type="button" aria-pressed="false">Lyd på</button>
         </div>
         <div class="workshop-content">
-          <p class="workshop-date">Lørdag 21. november · kl. 15:00</p>
-          <h3>Heels Workshop for nybegynnere</h3>
-          <p>Nysgjerrig på heels, men ikke klar for å binde deg? Dette er workshopen for deg!</p>
-          <p>Kom og dans med oss i et varmt og inkluderende miljø. Ingen erfaring nødvendig.</p>
-          <p>Har du hæler, ta dem med (maks hælhøyde på 5–7&nbsp;cm). Har du ikke, kom som du er! Ta gjerne med knebeskyttere og vannflaske.</p>
-          <p>Dette er en voksenklasse for deg som er 17 år eller eldre.</p>
+          <p class="workshop-date">Etter nyttår · Datoer kommer snart</p>
+          <h3>Heels-kurs med Iryna Derkach – 6 uker</h3>
+          <p>Etter nyttår starter vi et nytt heels-kurs over seks uker med Iryna Derkach. Mer tid til å lære, øve og bli trygg i bevegelsene, og et varmt og inkluderende miljø å gjøre det i.</p>
+          <p>Datoer, pris og påmelding kommer snart. Vil du være blant de første som får vite det? Meld interesse, så gir vi deg beskjed.</p>
 
           <dl class="workshop-facts">
-            <div><dt>Dato</dt><dd>Lørdag 21. november, kl. 15:00</dd></div>
-            <div><dt>Varighet</dt><dd>2 timer</dd></div>
-            <div><dt>Pris</dt><dd>450 kr</dd></div>
-            <div><dt>Nivå</dt><dd>Nybegynnere (ingen erfaring nødvendig)</dd></div>
+            <div><dt>Oppstart</dt><dd>Etter nyttår (datoer kommer)</dd></div>
+            <div><dt>Varighet</dt><dd>6 uker</dd></div>
             <div><dt>Sted</dt><dd>Studio T, Vulkan 30, Oslo</dd></div>
             <div><dt>Lærer</dt><dd>Iryna Derkach</dd></div>
           </dl>
 
-          <p class="workshop-offer"><strong>Bring a friend!</strong> Ta med en venn og få 50 kr avslag begge to (400 kr per person).</p>
-
           <div class="workshop-buttons">
-            <a href="#pamelding" class="hero-primary-btn">Påmelding via kontaktskjema</a>
+            <a href="#pamelding" class="hero-primary-btn">Meld interesse</a>
           </div>
-
-          <details class="workshop-terms">
-            <summary>Avbestilling</summary>
-            <ul>
-              <li><span>7+ dager før</span> Full refusjon</li>
-              <li><span>2–7 dager før</span> 50&nbsp;% refusjon</li>
-              <li><span>Under 48 timer / no-show</span> Ingen refusjon</li>
-            </ul>
-          </details>
         </div>
 
         <div class="workshop-teacher">
@@ -88,9 +73,9 @@
   <!-- Påmelding -->
   <div class="kontakt" id="pamelding">
     <div class="kontakt-inner">
-      <p class="section-label">Påmelding</p>
-      <h2>Meld deg på</h2>
-      <p>Fyll ut skjemaet, så bekrefter vi plassen din på e-post. Kommer du med en venn? Skriv navnet i meldingen, så får dere Bring a friend-tilbudet.</p>
+      <p class="section-label">Interesse</p>
+      <h2>Meld interesse</h2>
+      <p>Påmeldingen er ikke åpnet ennå. Legg igjen navn og e-post, så gir vi deg beskjed når datoene er klare.</p>
 
       <form class="contact-form" id="contactForm">
         <div class="form-row">
@@ -103,11 +88,11 @@
         </div>
         <div class="form-row">
           <label for="message">Melding</label>
-          <textarea id="message" name="message" rows="5" required>Hei! Jeg vil gjerne melde meg på Heels Workshop for nybegynnere lørdag 21. november kl. 15:00.</textarea>
+          <textarea id="message" name="message" rows="5" required>Hei! Jeg er interessert i 6-ukers heels-kurset med Iryna etter nyttår. Gi meg gjerne beskjed når påmeldingen åpner.</textarea>
         </div>
         <div class="form-footer">
           <p class="form-status" id="formStatus" aria-live="polite"></p>
-          <button type="submit">Send påmelding</button>
+          <button type="submit">Send</button>
         </div>
         <p class="form-note" data-spam-note></p>
       </form>
@@ -165,7 +150,7 @@
         const data = await res.json()
 
         if (res.ok) {
-          status.textContent = 'Påmeldingen er sendt. Vi bekrefter på e-post så snart vi kan.'
+          status.textContent = 'Takk! Vi gir deg beskjed når påmeldingen åpner.'
           status.classList.add('form-status--ok')
           form.reset()
           window.showThanksPopup()
@@ -178,7 +163,7 @@
         status.classList.add('form-status--error')
       } finally {
         btn.disabled = false
-        btn.textContent = 'Send påmelding'
+        btn.textContent = 'Send'
       }
     })
   </script>
