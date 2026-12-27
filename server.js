@@ -10,6 +10,16 @@ const app = express()
 const PORT = process.env.PORT || 3000
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
+// Gammelt domene og www sendes permanent (301) til studio-artesana.no, med samme sti
+const PRIMARY_HOST = 'studio-artesana.no'
+const REDIRECT_HOSTS = ['studio-texnaes.no', 'www.studio-texnaes.no', 'www.studio-artesana.no']
+app.use((req, res, next) => {
+  if (REDIRECT_HOSTS.includes(req.hostname)) {
+    return res.redirect(301, `https://${PRIMARY_HOST}${req.originalUrl}`)
+  }
+  next()
+})
+
 app.use(express.static(path.join(__dirname, 'public')))
 app.use(express.json())
 
@@ -68,8 +78,8 @@ app.post('/contact', contactLimiter, async (req, res) => {
 
   try {
     await transporter.sendMail({
-      from: `"Studio T" <${process.env.SMTP_USER}>`,
-      to: 'hei@studio-texnaes.no',
+      from: `"Studio A" <${process.env.SMTP_USER}>`,
+      to: 'hei@studio-artesana.no',
       replyTo: email,
       subject: `Ny henvendelse fra ${name}`,
       text: `Navn: ${name}\nE-post: ${email}\n\n${message}`,
@@ -109,8 +119,8 @@ app.post('/contact-leie', contactLimiter, async (req, res) => {
 
   try {
     await transporter.sendMail({
-      from: `"Studio T" <${process.env.SMTP_USER}>`,
-      to: 'leie@studio-texnaes.no',
+      from: `"Studio A" <${process.env.SMTP_USER}>`,
+      to: 'leie@studio-artesana.no',
       replyTo: email,
       subject: `Leieforespørsel fra ${name}`,
       text: `Navn: ${name}\nE-post: ${email}\n\n${message}`,
@@ -130,5 +140,5 @@ app.post('/contact-leie', contactLimiter, async (req, res) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`Studio T running at http://localhost:${PORT}`)
+  console.log(`Studio A running at http://localhost:${PORT}`)
 })
