@@ -1526,6 +1526,12 @@ footer span {
   font-style: italic;
 }
 
+.footer-legal {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+}
+
 /* ── Cookie banner ── */
 .cookie-banner {
   position: fixed;
