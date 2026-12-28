@@ -83,12 +83,13 @@
     </video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <h1>Mer enn bare et dansestudio</h1>
+      <h1>Mer enn et dansestudio</h1>
       <p class="hero-label">Et hjem for alle som elsker å bevege seg</p>
       <p>Nytt kapittel. Samme sjel.</p>
       <p>Dette er vår visjon: et rom der kropp, kunst og fellesskap møtes.</p>
-      <p>Det som alltid har gjort dette stedet spesielt, tar vi med oss videre, og vi gleder oss til å bygge det sammen med dere.</p>
-      <p class="hero-cta">Bli med!</p>
+      <p>Studio A er et lite og personlig dansestudio i Oslo. Her kan du leie lokalet til egne klasser, øving og workshops, eller delta på kurs og arrangementer. Alle er velkomne, enten du er nybegynner eller profesjonell.</p>
+      <p>Studioet har speil, lydanlegg, scenelys og garderobe, og er laget for å være et sted der man trives, trener og skaper sammen.</p>
+      <p class="hero-cta">Velkommen til Studio A.</p>
       <div class="hero-buttons">
         <a href="/workshops" class="hero-primary-btn">Se workshops</a>
         <a href="#leie" class="hero-primary-btn hero-secondary-btn">Lei studioet</a>
@@ -185,11 +186,11 @@
           </video>
         </div>
         <div class="workshop-teaser-content">
-          <p class="workshop-date">Etter nyttår · Datoer kommer snart</p>
-          <h3>Heels-kurs med Iryna Derkach – 6 uker</h3>
-          <p>Seks uker med heels etter nyttår. Meld interesse, så gir vi deg beskjed når påmeldingen åpner.</p>
-          <p class="workshop-teaser-meta">Påmelding åpner snart</p>
-          <span class="hero-primary-btn">Se mer</span>
+          <p class="workshop-date"><span data-kurs="tid"></span> · Oppstart <span data-kurs="oppstart-kort"></span></p>
+          <h3><span data-kurs="tittel"></span> – <span data-kurs="uker"></span></h3>
+          <p>Lær heels fra bunnen av med <span data-kurs="laerer"></span>. Ingen erfaring nødvendig.</p>
+          <p class="workshop-teaser-meta"><span data-kurs="pris"></span> for hele kurset<span data-kurs-full hidden> · Kurset er fullt</span></p>
+          <span class="hero-primary-btn">Se mer og meld deg på</span>
         </div>
       </a>
     </div>
@@ -270,22 +271,22 @@
         <div class="studio-gallery-viewport">
           <div class="studio-gallery-track">
             <figure class="studio-gallery-slide">
-              <img src="/pictures_studio/IMG_0429.JPG" alt="Dansehallen med speilvegg og åpent gulv" data-caption="Speilvegg og hovedgulv" loading="lazy" />
+              <img src="/pictures_studio/IMG_0429.JPG" alt="Studioet med speilvegg, svart dansegulv og rosa lys" data-caption="Studioet" loading="lazy" />
             </figure>
             <figure class="studio-gallery-slide">
               <img src="/pictures_studio/IMG_0403.JPG" alt="Bredt utsnitt av studioet med gulv og takhøyde" data-caption="Full romfølelse og takhøyde" loading="lazy" />
             </figure>
             <figure class="studio-gallery-slide">
-              <img src="/pictures_studio/IMG_0382.JPG" alt="Dansehallen med speil og treningsflate" data-caption="Treningsflate for klasser" loading="lazy" />
+              <img src="/pictures_studio/IMG_0382.JPG" alt="Garderoben med knagger og hyller til sko og bager" data-caption="Garderoben" loading="lazy" />
             </figure>
             <figure class="studio-gallery-slide">
-              <img src="/pictures_studio/IMG_0344.JPG" alt="Dansehallen med scenefølelse og lys" data-caption="Lysoppsett for visninger" loading="lazy" />
+              <img src="/pictures_studio/IMG_0344.JPG" alt="Hvite oppbevaringsskap i hemsen" data-caption="Oppbevaring i hemsen" loading="lazy" />
             </figure>
             <figure class="studio-gallery-slide">
-              <img src="/pictures_studio/IMG_0394.JPG" alt="Dansegulv med speil og dybde i rommet" data-caption="Dybde i salen" loading="lazy" />
+              <img src="/pictures_studio/IMG_0394.JPG" alt="Messingkran og vask i stein på badet" data-caption="Detaljer" loading="lazy" />
             </figure>
             <figure class="studio-gallery-slide">
-              <img src="/pictures_studio/IMG_0397.JPG" alt="Dansehallen i bredt perspektiv" data-caption="Bred salvisning" loading="lazy" />
+              <img src="/pictures_studio/IMG_0397.JPG" alt="Badet med rosa vegger, speil og dusj" data-caption="Badet" loading="lazy" />
             </figure>
           </div>
         </div>
@@ -353,7 +354,6 @@
         <p>Vi har matter og puter tilgjengelig, slik at publikum kan sitte på gulvet for en uformell og nær opplevelse. Det er også mulig å leie stoler mot en ekstra kostnad. Ta kontakt på <a href="mailto:leie@studio-artesana.no" style="color: inherit; border-bottom: 1px solid var(--accent);">leie@studio-artesana.no</a> for å høre mer om priser og tilgjengelighet.</p>
       </div>
 
-      <img src="/studio-a-share.png" alt="Studio A – lyst dansestudio med speilvegg og svart dansegulv" class="leie-image" />
     </div>
   </div>
 
@@ -776,40 +776,18 @@
   <!-- Footer -->
   <footer>
     <div>Studio A &mdash; Oslo<br><small class="footer-legal">Studio A drives av Artesana AS, org.nr. 931 783 084</small></div>
-    <button class="footer-personvern-link" onclick="document.getElementById('personvernModal').classList.add('open')">Personvern &amp; cookies</button>
+    <div class="footer-links">
+      <a class="footer-personvern-link" href="/personvern">Personvern &amp; cookies</a>
+      <a class="footer-personvern-link" href="/vilkar">Vilkår</a>
+    </div>
   </footer>
 
   <!-- Cookie banner -->
   <div class="cookie-banner" id="cookieBanner">
-    <p>Vi bruker cookies på nettsiden. Du kan godta eller avslå cookies. <button class="cookie-link" onclick="document.getElementById('personvernModal').classList.add('open')">Les mer</button></p>
+    <p>Vi bruker cookies på nettsiden. Du kan godta eller avslå cookies. <a class="cookie-link" href="/personvern">Les mer</a></p>
     <div class="cookie-actions">
       <button class="cookie-decline" type="button" onclick="declineGoogleContent()">Avslå</button>
       <button class="cookie-accept" type="button" onclick="allowGoogleContent()">Godta</button>
-    </div>
-  </div>
-
-  <!-- Personvern modal -->
-  <div class="modal-backdrop" id="personvernModal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal">
-      <button class="modal-close" onclick="document.getElementById('personvernModal').classList.remove('open')">&times;</button>
-      <h2>Personvern &amp; cookies</h2>
-
-      <h3>Hvem er vi</h3>
-      <p>Studio A er et dansestudio i Oslo, drevet av Artesana AS (org.nr. 931 783 084). Kontakt: <a href="mailto:hei@studio-artesana.no">hei@studio-artesana.no</a></p>
-
-      <h3>Hvilke data samler vi inn</h3>
-      <p>Når du sender oss en melding via kontaktskjemaet, samler vi inn navn, e-postadresse og meldingsteksten du skriver. Disse opplysningene brukes kun til å besvare henvendelsen din og lagres ikke utover det.</p>
-
-      <h3>Informasjonskapsler (cookies)</h3>
-      <p>Nettsiden bruker innebygd Google Maps for å vise hvor studioet ligger og Google Calendar for å vise tilgjengelighet. Google kan sette informasjonskapsler når dette innholdet lastes. Vi bruker ikke egne sporings- eller analysecookies.</p>
-      <p>For mer informasjon om Googles behandling av data, se <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googles personvernpolicy</a>.</p>
-      <p><button class="cookie-link" type="button" onclick="localStorage.removeItem('google-content-consent'); location.reload()">Endre cookievalg</button></p>
-
-      <h3>Dine rettigheter</h3>
-      <p>Du har rett til innsyn i, retting av og sletting av personopplysninger vi har om deg. Ta kontakt på <a href="mailto:hei@studio-artesana.no">hei@studio-artesana.no</a> for å utøve disse rettighetene.</p>
-
-      <h3>Endringer</h3>
-      <p>Denne erklæringen kan oppdateres. Siste versjon vil alltid være tilgjengelig på denne siden.</p>
     </div>
   </div>
 
@@ -843,6 +821,7 @@
     }
   </script>
 
+  <script src="/kurs.js"></script>
   <script src="/menu.js"></script>
 </body>
 </html>

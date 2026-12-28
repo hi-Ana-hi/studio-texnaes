@@ -2,7 +2,7 @@
   --black: #111111;
   --white: #fdf8f5;
   --accent: #D6B037;
-  --accent-pink: #E48DAB;
+  --accent-pink: #FF81CE;
   --muted: #7a7570;
   --border: #ead9d4;
   --section-pad-y: 6.5rem;
@@ -115,7 +115,7 @@ nav a.nav-active::after {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(253, 240, 238, 0.68);
+  background: rgba(253, 240, 238, 0.85);
   z-index: 1;
 }
 
@@ -130,27 +130,27 @@ nav a.nav-active::after {
 }
 
 .hero p.hero-label {
-  font-size: 1.9rem;
+  font-size: clamp(0.85rem, 1.85vw, 1.9rem); /* skalerer med skjermen, ca. 90 % av overskriftens bredde */
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent) !important;
+  color: #A8862A !important; /* mørkere variant av --accent, bedre lesbar på lys bakgrunn */
   margin-bottom: 0.4rem;
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+  max-width: none;
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-size: clamp(1.5rem, 6vw, 6rem); /* skalerer med skjermen så overskriften holder seg på én linje */
   font-weight: normal;
   letter-spacing: 0.04em;
   line-height: 1.1;
-  max-width: 18ch;
+  white-space: nowrap;
 }
 
 .hero p {
   margin-top: 1rem;
   font-size: 1.05rem;
   color: var(--black);
-  max-width: 90ch;
+  max-width: 75ch;
   font-style: italic;
 }
 
@@ -751,13 +751,6 @@ p {
   width: 2.4rem;
   height: 1px;
   background: linear-gradient(90deg, rgba(214, 176, 55, 0.95) 0%, rgba(214, 176, 55, 0.35) 100%);
-}
-
-.leie-image {
-  width: 100%;
-  height: auto;
-  display: block;
-  margin-top: 3rem;
 }
 
 .studio-gallery {
@@ -1416,6 +1409,146 @@ p {
   flex-wrap: wrap;
 }
 
+/* Kurspåmelding: avkrysningsbokser og betalingstekst */
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: #3d3a37;
+}
+
+.form-check input {
+  margin-top: 0.3rem;
+  accent-color: var(--black);
+}
+
+.form-check a {
+  color: inherit;
+  border-bottom: 1px solid var(--accent);
+  text-decoration: none;
+}
+
+.form-terms {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--black);
+  background: rgba(214, 176, 55, 0.12); /* svak gulltone */
+  border-left: 3px solid var(--accent);
+  padding: 0.9rem 1.1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button.hero-primary-btn {
+  cursor: pointer;
+}
+
+/* Påmeldingspanel som glir inn fra høyre */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(17, 17, 17, 0.45);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(520px, 100%);
+  overflow-y: auto;
+  background: var(--white);
+  padding: 3rem 2.5rem 2.5rem;
+  box-shadow: -8px 0 30px rgba(17, 17, 17, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+.drawer-backdrop.open .drawer {
+  transform: translateX(0);
+}
+
+.drawer h2 {
+  margin-bottom: 0.75rem;
+}
+
+.drawer .contact-form {
+  margin-top: 0;
+  gap: 1.25rem;
+}
+
+.drawer-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.drawer-close:hover {
+  color: var(--black);
+}
+
+.drawer-course {
+  font-size: 1.1rem;
+  color: var(--black);
+}
+
+.drawer-meta {
+  margin-top: 0.3rem;
+  margin-bottom: 2rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b85c7a;
+}
+
+.drawer-total {
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 1.15rem;
+  color: var(--black);
+}
+
+.drawer-help {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.drawer-help a {
+  color: inherit;
+  border-bottom: 1px solid var(--accent);
+  text-decoration: none;
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .drawer {
+    padding: 2.5rem 1.5rem 2rem;
+  }
+}
+
 .contact-form button {
   background: rgba(253, 248, 245, 0.6);
   color: #4f4a45;
@@ -1737,6 +1870,111 @@ footer span {
   color: var(--accent-pink);
 }
 
+a.footer-personvern-link {
+  text-decoration: none;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* ── Personvern og vilkår ── */
+.legal {
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--section-pad-y) var(--section-pad-x);
+}
+
+.legal-inner p,
+.legal-inner li {
+  max-width: 70ch;
+  line-height: 1.7;
+}
+
+.legal-inner p + p {
+  margin-top: 0.75rem;
+}
+
+.legal-inner h3 {
+  font-size: 1.25rem;
+  font-weight: normal;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-inner h4 {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: normal;
+  color: var(--muted);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.legal-inner ul {
+  margin: 0.75rem 0 0 1.15rem;
+  color: #3d3a37;
+}
+
+.legal-inner li + li {
+  margin-top: 0.35rem;
+}
+
+.legal-inner a {
+  color: inherit;
+  border-bottom: 1px solid var(--accent);
+  text-decoration: none;
+}
+
+.legal-updated {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.legal-form {
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  max-width: 560px;
+}
+
+.legal-form p {
+  font-size: 0.9rem;
+}
+
+.legal-table {
+  width: 100%;
+  max-width: 560px;
+  border-collapse: collapse;
+  margin: 0.75rem 0 1rem;
+  font-size: 0.95rem;
+  color: #3d3a37;
+}
+
+.legal-table th,
+.legal-table td {
+  text-align: left;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.legal-table th {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: normal;
+  color: var(--muted);
+}
+
 /* ── Responsive ── */
 @media (max-width: 700px) {
   header {
@@ -1819,11 +2057,16 @@ footer span {
     padding: 5rem 1.5rem 5rem;
   }
 
+  .hero h1 {
+    font-size: 7vw;
+  }
+
   .hero p.hero-label {
-    font-size: 1.15rem;
+    font-size: 0.85rem;
     letter-spacing: 0.14em;
     line-height: 1.5;
     margin-top: 0.5rem;
+    max-width: 72vw;
   }
 
   section {
@@ -1934,5 +2177,9 @@ footer span {
     flex-direction: column;
     gap: 0.5rem;
     text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
   }
 }

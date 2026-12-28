@@ -16,8 +16,8 @@ window.appendSpamNote = function (el) {
 
 document.querySelectorAll('[data-spam-note]').forEach((el) => window.appendSpamNote(el))
 
-// Takk-popup: samme utseende som personvern-modalen
-window.showThanksPopup = function () {
+// Takk-popup: samme utseende som personvern-modalen. Tittel og ekstra tekst kan byttes ut.
+window.showThanksPopup = function (title = THANKS_TITLE, text = '') {
   const returnFocus = document.activeElement
   const backdrop = document.createElement('div')
   backdrop.className = 'modal-backdrop open'
@@ -25,9 +25,12 @@ window.showThanksPopup = function () {
     <div class="modal modal--small" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
       <button class="modal-close" type="button" aria-label="Lukk">&times;</button>
       <h2 id="thanksTitle"></h2>
+      <p class="thanks-text"></p>
       <p class="thanks-spam"></p>
     </div>`
-  backdrop.querySelector('h2').textContent = THANKS_TITLE
+  backdrop.querySelector('h2').textContent = title
+  if (text) backdrop.querySelector('.thanks-text').textContent = text
+  else backdrop.querySelector('.thanks-text').remove()
   backdrop.querySelector('.thanks-spam').append(THANKS_SPAM_LINE_1, document.createElement('br'), THANKS_SPAM_LINE_2)
 
   function close() {

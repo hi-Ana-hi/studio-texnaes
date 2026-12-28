@@ -183,37 +183,18 @@
   <!-- Footer -->
   <footer>
     <div>Studio A &mdash; Oslo<br><small class="footer-legal">Studio A drives av Artesana AS, org.nr. 931 783 084</small></div>
-    <button class="footer-personvern-link" onclick="document.getElementById('personvernModal').classList.add('open')">Personvern &amp; cookies</button>
+    <div class="footer-links">
+      <a class="footer-personvern-link" href="/personvern">Personvern &amp; cookies</a>
+      <a class="footer-personvern-link" href="/vilkar">Vilkår</a>
+    </div>
   </footer>
 
   <!-- Cookie banner -->
   <div class="cookie-banner" id="cookieBanner">
-    <p>Vi bruker cookies på nettsiden. Du kan godta eller avslå cookies. <button class="cookie-link" onclick="document.getElementById('personvernModal').classList.add('open')">Les mer</button></p>
+    <p>Vi bruker cookies på nettsiden. Du kan godta eller avslå cookies. <a class="cookie-link" href="/personvern">Les mer</a></p>
     <div class="cookie-actions">
       <button class="cookie-decline" type="button" onclick="declineGoogleContent()">Avslå</button>
       <button class="cookie-accept" type="button" onclick="allowGoogleContent()">Godta</button>
-    </div>
-  </div>
-
-  <!-- Personvern modal -->
-  <div class="modal-backdrop" id="personvernModal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal">
-      <button class="modal-close" onclick="document.getElementById('personvernModal').classList.remove('open')">&times;</button>
-      <h2>Personvern &amp; cookies</h2>
-
-      <h3>Hvem er vi</h3>
-      <p>Studio A er et dansestudio i Oslo, drevet av Artesana AS (org.nr. 931 783 084). Kontakt: <a href="mailto:hei@studio-artesana.no">hei@studio-artesana.no</a></p>
-
-      <h3>Hvilke data samler vi inn</h3>
-      <p>Når du sender oss en melding via kontaktskjemaet, samler vi inn navn, e-postadresse og meldingsteksten du skriver. Disse opplysningene brukes kun til å besvare henvendelsen din og lagres ikke utover det.</p>
-
-      <h3>Informasjonskapsler (cookies)</h3>
-      <p>Nettsiden bruker innebygd Google Maps for å vise hvor studioet ligger og Google Calendar for å vise tilgjengelighet. Google kan sette informasjonskapsler når dette innholdet lastes. Vi bruker ikke egne sporings- eller analysecookies.</p>
-      <p>For mer informasjon om Googles behandling av data, se <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googles personvernpolicy</a>.</p>
-      <p><button class="cookie-link" type="button" onclick="localStorage.removeItem('google-content-consent'); location.reload()">Endre cookievalg</button></p>
-
-      <h3>Dine rettigheter</h3>
-      <p>Du har rett til innsyn i, retting av og sletting av personopplysninger vi har om deg. Ta kontakt på <a href="mailto:hei@studio-artesana.no">hei@studio-artesana.no</a> for å utøve disse rettighetene.</p>
     </div>
   </div>
 

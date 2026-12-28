@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Workshops – Studio A</title>
-  <meta name="description" content="Workshops på Studio A, Vulkan i Oslo. Nytt 6-ukers heels-kurs med Iryna Derkach etter nyttår. Datoer kommer snart." />
+  <meta name="description" content="Heels for nybegynnere på Studio A, Vulkan i Oslo. 6-ukers kurs med Iryna Derkach, fredager kl. 18:00 fra 15. januar 2027. Meld deg på her." />
   <link rel="canonical" href="https://studio-artesana.no/workshops" />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -46,21 +46,41 @@
           <button class="video-sound" type="button" aria-pressed="false">Lyd på</button>
         </div>
         <div class="workshop-content">
-          <p class="workshop-date">Etter nyttår · Datoer kommer snart</p>
-          <h3>Heels-kurs med Iryna Derkach – 6 uker</h3>
-          <p>Etter nyttår starter vi et nytt heels-kurs over seks uker med Iryna Derkach. Mer tid til å lære, øve og bli trygg i bevegelsene, og et varmt og inkluderende miljø å gjøre det i.</p>
-          <p>Datoer, pris og påmelding kommer snart. Vil du være blant de første som får vite det? Meld interesse, så gir vi deg beskjed.</p>
+          <p class="workshop-date"><span data-kurs="tid"></span> · Oppstart <span data-kurs="oppstart-kort"></span></p>
+          <h3><span data-kurs="tittel"></span> – <span data-kurs="uker"></span></h3>
+          <p>Et kurs for deg som vil lære heels fra bunnen av. Seks uker gir tid til å lære, øve og bli trygg i bevegelsene, i et varmt og inkluderende miljø. Ingen erfaring nødvendig.</p>
+          <p>Har du hæler, ta dem med (maks hælhøyde 5–7&nbsp;cm). Har du ikke, kom som du er! Ta gjerne med knebeskyttere og vannflaske.</p>
 
           <dl class="workshop-facts">
-            <div><dt>Oppstart</dt><dd>Etter nyttår (datoer kommer)</dd></div>
-            <div><dt>Varighet</dt><dd>6 uker</dd></div>
-            <div><dt>Sted</dt><dd>Studio A, Vulkan 30, Oslo</dd></div>
-            <div><dt>Lærer</dt><dd>Iryna Derkach</dd></div>
+            <div><dt>Oppstart</dt><dd data-kurs="oppstart"></dd></div>
+            <div><dt>Tid</dt><dd data-kurs="tid"></dd></div>
+            <div><dt>Varighet</dt><dd><span data-kurs="uker"></span>, 75 minutter hver gang</dd></div>
+            <div><dt>Pris</dt><dd><span data-kurs="pris"></span> for hele kurset</dd></div>
+            <div><dt>Plasser</dt><dd>Begrenset antall plasser</dd></div>
+            <div><dt>Alder</dt><dd data-kurs="aldersgrense"></dd></div>
+            <div><dt>Sted</dt><dd data-kurs="sted"></dd></div>
+            <div><dt>Lærer</dt><dd data-kurs="laerer"></dd></div>
           </dl>
 
-          <div class="workshop-buttons">
-            <a href="#pamelding" class="hero-primary-btn">Meld interesse</a>
+          <div class="workshop-buttons" data-kurs-open>
+            <button type="button" class="hero-primary-btn" data-open-pamelding>Meld deg på</button>
           </div>
+          <p class="workshop-offer" data-kurs-full hidden><strong>Kurset er fullt.</strong> Send oss en melding for venteliste.</p>
+
+          <details class="workshop-terms">
+            <summary>Alle datoer</summary>
+            <ul data-kurs-datoer></ul>
+          </details>
+          <details class="workshop-terms">
+            <summary>Avbestilling og angrerett</summary>
+            <ul>
+              <li><span>Angrerett</span> 14 dager fra påmelding (se <a href="/vilkar">vilkårene</a>)</li>
+              <li><span>7+ dager før start</span> Full refusjon</li>
+              <li><span>2–7 dager før start</span> 50&nbsp;% refusjon</li>
+              <li><span>Under 48 timer / uteblivelse</span> Ingen refusjon</li>
+              <li><span>Etter kursstart</span> Ingen refusjon for timer du går glipp av</li>
+            </ul>
+          </details>
         </div>
 
         <div class="workshop-teacher">
@@ -74,30 +94,22 @@
   <!-- Påmelding -->
   <div class="kontakt" id="pamelding">
     <div class="kontakt-inner">
-      <p class="section-label">Interesse</p>
-      <h2>Meld interesse</h2>
-      <p>Påmeldingen er ikke åpnet ennå. Legg igjen navn og e-post, så gir vi deg beskjed når datoene er klare.</p>
+      <p class="section-label">Påmelding</p>
+      <h2>Meld deg på</h2>
 
-      <form class="contact-form" id="contactForm">
-        <div class="form-row">
-          <label for="name">Navn</label>
-          <input type="text" id="name" name="name" required placeholder="Ditt navn" />
+      <div data-kurs-open>
+        <p>Meld deg på <span data-kurs="tittel"></span> med <span data-kurs="laerer"></span>. Oppstart <span data-kurs="oppstart"></span>.</p>
+        <div class="workshop-buttons">
+          <button type="button" class="hero-primary-btn" data-open-pamelding>Åpne påmeldingsskjema</button>
         </div>
-        <div class="form-row">
-          <label for="email">E-post</label>
-          <input type="email" id="email" name="email" required placeholder="din@epost.no" />
+      </div>
+
+      <div data-kurs-full hidden>
+        <p><strong>Kurset er fullt – send oss en melding for venteliste.</strong></p>
+        <div class="workshop-buttons">
+          <a href="/#kontakt" class="hero-primary-btn">Send melding</a>
         </div>
-        <div class="form-row">
-          <label for="message">Melding</label>
-          <textarea id="message" name="message" rows="5" required>Hei! Jeg er interessert i 6-ukers heels-kurset med Iryna etter nyttår. Gi meg gjerne beskjed når påmeldingen åpner.</textarea>
-        </div>
-        <div class="form-footer">
-          <p class="form-status" id="formStatus" aria-live="polite"></p>
-          <button type="submit">Send</button>
-        </div>
-        <p class="form-note" data-spam-note></p>
-      </form>
-      <script src="/form-notes.js"></script>
+      </div>
 
       <div class="kontakt-links">
         <div class="kontakt-row">
@@ -125,84 +137,68 @@
       })
     })
 
-    document.getElementById('contactForm').addEventListener('submit', async (e) => {
-      e.preventDefault()
-      const form = e.target
-      const status = document.getElementById('formStatus')
-      const btn = form.querySelector('button')
-
-      btn.disabled = true
-      btn.textContent = 'Sender...'
-      status.textContent = ''
-      status.className = 'form-status'
-
-      const body = {
-        name: form.name.value,
-        email: form.email.value,
-        message: form.message.value,
-      }
-
-      try {
-        const res = await fetch('/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        })
-        const data = await res.json()
-
-        if (res.ok) {
-          status.textContent = 'Takk! Vi gir deg beskjed når påmeldingen åpner.'
-          status.classList.add('form-status--ok')
-          form.reset()
-          window.showThanksPopup()
-        } else {
-          status.textContent = data.error || 'Noe gikk galt.'
-          status.classList.add('form-status--error')
-        }
-      } catch {
-        status.textContent = 'Noe gikk galt. Prøv igjen.'
-        status.classList.add('form-status--error')
-      } finally {
-        btn.disabled = false
-        btn.textContent = 'Send'
-      }
-    })
   </script>
+
+  <!-- Påmeldingspanel (midlertidig, fjernes når Stripe er på plass) -->
+  <div class="drawer-backdrop" id="pameldingDrawer" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <button class="drawer-close" type="button" aria-label="Lukk påmeldingsskjema" data-close-pamelding>&times;</button>
+      <h2 id="drawerTitle">Påmeldingsskjema</h2>
+      <p class="drawer-course"><span data-kurs="tittel"></span> med <span data-kurs="laerer"></span></p>
+      <p class="drawer-meta"><span data-kurs="tid"></span> · Oppstart <span data-kurs="oppstart-kort"></span> · Studio&nbsp;A, Vulkan&nbsp;30</p>
+
+      <form class="contact-form" id="pameldingForm">
+        <div class="form-row">
+          <label for="name">Navn</label>
+          <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Ditt navn" />
+        </div>
+        <div class="form-row">
+          <label for="email">E-post</label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="din@epost.no" />
+        </div>
+        <div class="form-row">
+          <label for="phone">Telefon</label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="400 00 000" />
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="nyhetsbrev" name="nyhetsbrev" />
+          <label for="nyhetsbrev">Ja, send meg nyhetsbrev om nye kurs og tilbud</label>
+        </div>
+
+        <p class="drawer-total">Totalbeløp: <span data-kurs="pris"></span></p>
+
+        <div class="form-check">
+          <input type="checkbox" id="vilkar" name="vilkar" required />
+          <label for="vilkar">Jeg har lest og godtar <a href="/vilkar" target="_blank">salgsvilkårene</a>, og ber om at kurset starter som planlagt selv om det er innen angrefristen.</label>
+        </div>
+        <div class="form-footer">
+          <button type="submit">Meld meg på</button>
+          <p class="form-status" id="pameldingStatus" aria-live="polite"></p>
+        </div>
+        <p class="form-terms">Du får faktura på e-post med <strong>48 timers betalingsfrist</strong>. Plassen din er bekreftet når fakturaen er betalt.</p>
+        <p class="form-note" data-spam-note></p>
+      </form>
+      <p class="drawer-help">Har du spørsmål? Send oss en e-post på <a href="mailto:hei@studio-artesana.no">hei@studio-artesana.no</a>.</p>
+    </aside>
+  </div>
+  <script src="/form-notes.js"></script>
+  <script src="/kurs.js"></script>
 
   <!-- Footer -->
   <footer>
     <div>Studio A &mdash; Oslo<br><small class="footer-legal">Studio A drives av Artesana AS, org.nr. 931 783 084</small></div>
-    <button class="footer-personvern-link" onclick="document.getElementById('personvernModal').classList.add('open')">Personvern &amp; cookies</button>
+    <div class="footer-links">
+      <a class="footer-personvern-link" href="/personvern">Personvern &amp; cookies</a>
+      <a class="footer-personvern-link" href="/vilkar">Vilkår</a>
+    </div>
   </footer>
 
   <!-- Cookie banner -->
   <div class="cookie-banner" id="cookieBanner">
-    <p>Vi bruker cookies på nettsiden. Du kan godta eller avslå cookies. <button class="cookie-link" onclick="document.getElementById('personvernModal').classList.add('open')">Les mer</button></p>
+    <p>Vi bruker cookies på nettsiden. Du kan godta eller avslå cookies. <a class="cookie-link" href="/personvern">Les mer</a></p>
     <div class="cookie-actions">
       <button class="cookie-decline" type="button" onclick="declineGoogleContent()">Avslå</button>
       <button class="cookie-accept" type="button" onclick="allowGoogleContent()">Godta</button>
-    </div>
-  </div>
-
-  <!-- Personvern modal -->
-  <div class="modal-backdrop" id="personvernModal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal">
-      <button class="modal-close" onclick="document.getElementById('personvernModal').classList.remove('open')">&times;</button>
-      <h2>Personvern &amp; cookies</h2>
-
-      <h3>Hvem er vi</h3>
-      <p>Studio A er et dansestudio i Oslo, drevet av Artesana AS (org.nr. 931 783 084). Kontakt: <a href="mailto:hei@studio-artesana.no">hei@studio-artesana.no</a></p>
-
-      <h3>Hvilke data samler vi inn</h3>
-      <p>Når du sender oss en melding via kontaktskjemaet, samler vi inn navn, e-postadresse og meldingsteksten du skriver. Disse opplysningene brukes kun til å besvare henvendelsen din og lagres ikke utover det.</p>
-
-      <h3>Informasjonskapsler (cookies)</h3>
-      <p>Nettsiden bruker innebygd Google Maps for å vise hvor studioet ligger og Google Calendar for å vise tilgjengelighet. Google kan sette informasjonskapsler når dette innholdet lastes. Vi bruker ikke egne sporings- eller analysecookies.</p>
-      <p>For mer informasjon om Googles behandling av data, se <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googles personvernpolicy</a>.</p>
-      <p><button class="cookie-link" type="button" onclick="localStorage.removeItem('google-content-consent'); location.reload()">Endre cookievalg</button></p>
-
-      <h3>Dine rettigheter</h3>
-      <p>Du har rett til innsyn i, retting av og sletting av personopplysninger vi har om deg. Ta kontakt på <a href="mailto:hei@studio-artesana.no">hei@studio-artesana.no</a> for å utøve disse rettighetene.</p>
     </div>
   </div>
 

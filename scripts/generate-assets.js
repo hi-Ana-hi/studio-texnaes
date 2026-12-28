@@ -2,37 +2,37 @@ import sharp from 'sharp'
 import toIco from 'to-ico'
 import { writeFileSync } from 'fs'
 
-const PINK = '#E48DAB' // samme som --accent-pink i style.css
+const PINK = '#FF81CE' // samme som --accent-pink i style.css
 const BLACK = '#111111'
 const FONT = "Georgia, 'Times New Roman', serif"
 
-// Kvadratisk ikon med rosa "A" på svart, brukt til alle PNG/ICO-størrelser
-const squareIconSvg = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-  <rect width="${size}" height="${size}" fill="${BLACK}"/>
-  <text
-    x="${size / 2}"
-    y="${Math.round(size * 0.75)}"
+// Fet rosa "A" på svart, i et 32×32-koordinatsystem som skaleres til alle størrelser
+const letterA = `<text
+    x="16"
+    y="24.2"
     font-family="${FONT}"
-    font-size="${Math.round(size * 0.68)}"
-    font-weight="normal"
+    font-size="23"
+    font-weight="bold"
     fill="${PINK}"
     text-anchor="middle"
-  >A</text>
+  >A</text>`
+
+// Rund favicon (gjennomsiktige hjørner)
+const roundIconSvg = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">
+  <circle cx="16" cy="16" r="16" fill="${BLACK}"/>
+  ${letterA}
+</svg>`
+
+// Kvadratisk ikon: iOS og sosiale medier runder av hjørnene selv
+const squareIconSvg = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="${BLACK}"/>
+  ${letterA}
 </svg>`
 
 // ── Favicon SVG (rund) ──
 const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <circle cx="16" cy="16" r="16" fill="${BLACK}"/>
-  <text
-    x="16"
-    y="23.5"
-    font-family="${FONT}"
-    font-size="21"
-    font-weight="normal"
-    fill="${PINK}"
-    text-anchor="middle"
-    letter-spacing="0"
-  >A</text>
+  ${letterA}
 </svg>
 `
 writeFileSync('public/favicon.svg', faviconSvg)
@@ -40,19 +40,19 @@ console.log('✓ public/favicon.svg')
 
 // ── PNG-ikoner ──
 const pngIcons = [
-  ['public/profile.png', 512],
-  ['public/favicon.png', 192],
-  ['public/apple-touch-icon.png', 180],
+  ['public/profile.png', 512, squareIconSvg],
+  ['public/favicon.png', 192, roundIconSvg],
+  ['public/apple-touch-icon.png', 180, squareIconSvg],
 ]
-for (const [file, size] of pngIcons) {
-  writeFileSync(file, await sharp(Buffer.from(squareIconSvg(size))).png().toBuffer())
+for (const [file, size, iconSvg] of pngIcons) {
+  writeFileSync(file, await sharp(Buffer.from(iconSvg(size))).png().toBuffer())
   console.log(`✓ ${file} (${size}×${size})`)
 }
 
 // ── Favicon ICO (16, 32, 48 px) ──
 const icoSizes = [16, 32, 48]
 const icoBuffers = await Promise.all(
-  icoSizes.map(size => sharp(Buffer.from(squareIconSvg(size))).resize(size, size).png().toBuffer())
+  icoSizes.map(size => sharp(Buffer.from(roundIconSvg(size))).resize(size, size).png().toBuffer())
 )
 
 const icoBuffer = await toIco(icoBuffers)

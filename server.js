@@ -5,6 +5,7 @@ import fs from 'fs'
 import { fileURLToPath } from 'url'
 import nodemailer from 'nodemailer'
 import rateLimit from 'express-rate-limit'
+import { registerPamelding } from './pamelding.js'
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -58,16 +59,20 @@ const contactLimiter = rateLimit({
   message: { error: 'For mange forsøk. Prøv igjen om 15 minutter.' },
 })
 
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT) || 587,
-  secure: false,
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-})
+// MAIL_DRY_RUN=1 skriver e-postene til konsollen i stedet for å sende dem (for lokal testing)
+const transporter = process.env.MAIL_DRY_RUN
+  ? nodemailer.createTransport({ jsonTransport: true })
+  : nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT) || 587,
+    secure: false,
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
+    },
+  })
 
+registerPamelding(app, transporter, __dirname)
 
 app.post('/contact', contactLimiter, async (req, res) => {
   const { name, email, message } = req.body
@@ -108,6 +113,14 @@ app.get('/workshops', (req, res) => {
 
 app.get('/iryna', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'iryna.html'))
+})
+
+app.get('/personvern', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'personvern.html'))
+})
+
+app.get('/vilkar', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'vilkar.html'))
 })
 
 app.post('/contact-leie', contactLimiter, async (req, res) => {
