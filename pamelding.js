@@ -20,7 +20,7 @@ const AVBESTILLING = [
   '2–7 dager før kursstart: 50 % refusjon',
   'Under 48 timer før kursstart, eller uteblivelse: ingen refusjon',
   'Timer du går glipp av etter at kurset har startet, refunderes ikke',
-  'Kurset trenger et minimum antall deltakere. Blir det for få påmeldte, avlyses kurset',
+  'Kurset trenger et minimum antall deltakere. Blir det for få påmeldte, avlyses kurset, og du får beskjed senest 48 timer før oppstart',
   'Avlyser vi kurset, får alle full refusjon',
 ]
 const ANGRERETT = 'Du har 14 dagers angrerett fra dagen du meldte deg på. Vil du gå fra avtalen, gi oss beskjed på e-post til hei@studio-artesana.no innen fristen. Du kan bruke angreskjemaet nedenfor, men det er ikke påkrevd. Starter kurset før angrefristen er ute, har du bedt oss om å starte som planlagt, og går du fra avtalen etter kursstart, betaler du bare for timene som er gjennomført. Etter angrefristen gjelder avbestillingsreglene over.'
