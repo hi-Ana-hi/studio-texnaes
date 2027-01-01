@@ -93,7 +93,6 @@
       name: form.name.value,
       email: form.email.value,
       phone: form.phone.value,
-      nyhetsbrev: form.nyhetsbrev.checked,
       vilkar: form.vilkar.checked,
     }
 
@@ -106,13 +105,13 @@
       const data = await res.json()
 
       if (res.ok) {
-        status.textContent = 'Påmeldingen er sendt. Du får faktura på e-post innen 24 timer.'
+        status.textContent = 'Påmeldingen er sendt. Du får snart en faktura på e-post.'
         status.classList.add('form-status--ok')
         form.reset()
         closeDrawer()
         window.showThanksPopup(
           'Takk for påmeldingen!',
-          'Du får en faktura på e-post fra oss innen 24 timer. Betalingsfristen er 48 timer. Plassen din er bekreftet når fakturaen er betalt. Betaler du ikke innen fristen, slettes påmeldingen og plassen går til noen andre.'
+          'Du får snart en faktura på e-post fra oss. Betalingsfristen er 48 timer. Plassen din er bekreftet når fakturaen er betalt. Betaler du ikke innen fristen, slettes påmeldingen og plassen går til noen andre.'
         )
       } else {
         status.textContent = data.error || 'Noe gikk galt.'

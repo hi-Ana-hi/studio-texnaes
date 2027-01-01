@@ -8,22 +8,15 @@ import rateLimit from 'express-rate-limit'
 const SELGER = 'Artesana AS, org.nr. 931 783 084, Vulkan 30, 0175 Oslo, hei@studio-artesana.no'
 const VILKAR_URL = 'https://studio-artesana.no/vilkar'
 
-const KVITTERING = [
-  'Takk for påmeldingen! Du får en faktura på e-post fra oss innen 24 timer.',
-  'Betalingsfristen er 48 timer. Plassen din er bekreftet når fakturaen er betalt.',
-  'Betaler du ikke innen fristen, slettes påmeldingen og plassen går til noen andre.',
-].join(' ')
-const SPAM = 'Finner du ikke fakturaen? Sjekk spam-mappen din, da noen av e-postene våre kan bli filtrert som søppelpost.'
-
+const VEIBESKRIVELSE = 'Du finner oss på gateplan, rett over gaten for Flerbrukshallen (vis-à-vis tigeren).'
 const AVBESTILLING = [
-  'Mer enn 7 dager før kursstart: full refusjon',
-  '2–7 dager før kursstart: 50 % refusjon',
-  'Under 48 timer før kursstart, eller uteblivelse: ingen refusjon',
-  'Timer du går glipp av etter at kurset har startet, refunderes ikke',
-  'Kurset trenger et minimum antall deltakere. Blir det for få påmeldte, avlyses kurset, og du får beskjed senest 48 timer før oppstart',
-  'Avlyser vi kurset, får alle full refusjon',
+  'Mer enn 7 dager før start: full refusjon',
+  '2-7 dager før start: 50 % refusjon',
+  'Under 48 timer før start: ingen refusjon',
+  'Etter kursstart refunderes ikke timer du går glipp av',
+  'Blir det for få påmeldte, avlyser vi kurset senest 48 timer før oppstart, og du får alt tilbake',
 ]
-const ANGRERETT = 'Du har 14 dagers angrerett fra dagen du meldte deg på. Vil du gå fra avtalen, gi oss beskjed på e-post til hei@studio-artesana.no innen fristen. Du kan bruke angreskjemaet nedenfor, men det er ikke påkrevd. Starter kurset før angrefristen er ute, har du bedt oss om å starte som planlagt, og går du fra avtalen etter kursstart, betaler du bare for timene som er gjennomført. Etter angrefristen gjelder avbestillingsreglene over.'
+const ANGRERETT = 'Du har 14 dagers angrerett fra påmeldingen. Send oss en e-post innen fristen, gjerne med skjemaet under. Går du fra avtalen etter at kurset har startet, betaler du bare for timene du har vært med på.'
 const ANGRESKJEMA = (tittel) => [
   'Angreskjema (fyll ut og send bare hvis du vil gå fra avtalen)',
   'Til: Artesana AS, Vulkan 30, 0175 Oslo, hei@studio-artesana.no',
@@ -45,14 +38,11 @@ const OSLO = { timeZone: 'Europe/Oslo' }
 const datoTekst = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nb-NO', { ...OSLO, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const tidspunktTekst = (d) => d.toLocaleString('nb-NO', { ...OSLO, dateStyle: 'long', timeStyle: 'short' })
 
-// Fakturafrist: 48 timer, men senest dagen før kursstart
-export function fakturafrist(kurs, now) {
-  const dagenFor = new Date(`${kurs.datoer[0]}T12:00:00Z`)
-  dagenFor.setUTCDate(dagenFor.getUTCDate() - 1)
-  const om48 = new Date(now.getTime() + 48 * 60 * 60 * 1000)
-  return om48 < dagenFor
-    ? tidspunktTekst(om48)
-    : `${datoTekst(dagenFor.toISOString().slice(0, 10))} (dagen før kursstart)`
+// Siste mulige forfallsdato: dagen før kursstart
+function dagenForStart(kurs) {
+  const d = new Date(`${kurs.datoer[0]}T12:00:00Z`)
+  d.setUTCDate(d.getUTCDate() - 1)
+  return datoTekst(d.toISOString().slice(0, 10))
 }
 
 function validerPamelding(body) {
@@ -66,47 +56,53 @@ function validerPamelding(body) {
   if (!/^\+?[0-9]{8,15}$/.test(phone)) return { error: 'Telefonnummeret ser ikke riktig ut.' }
   if (body.vilkar !== true) return { error: 'Du må godta salgsvilkårene for å melde deg på.' }
 
-  return { name, email, phone, nyhetsbrev: body.nyhetsbrev === true }
+  return { name, email, phone }
 }
 
 function kundeEpost(kurs, p) {
-  const datoer = kurs.datoer.map(datoTekst)
-  const kursLinjer = [
-    `${kurs.tittel} med ${kurs.laerer}`,
-    `${kurs.ukedag} kl. ${kurs.tid}, ${kurs.datoer.length} ganger`,
-    `Sted: ${kurs.sted}`,
-    `Pris: ${kurs.pris} kr for hele kurset`,
-    `Aldersgrense: ${kurs.aldersgrense} år eller eldre`,
-  ]
+  const fornavn = p.name.split(/\s+/)[0]
+  const dager = kurs.datoer.map((iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('nb-NO', { ...OSLO, day: 'numeric', month: 'long' }))
+  const datoliste = `${dager.slice(0, -1).join(', ')} og ${dager.at(-1)}`
+  const intro = `Takk for påmeldingen din, vi har nå reservert plassen din på ${kurs.tittel} med ${kurs.laerer}.`
+  const sikring = 'Du får snart en faktura på e-post (sjekk søppelpost-mappen hvis du ikke finner den). Plassen din blir sikret når fakturaen er betalt, fristen er 48 timer.'
+  const kursLinjer = [`${kurs.ukedag} kl. ${kurs.tid}`, datoliste, kurs.sted, `${kurs.pris} kr for hele kurset`]
 
   const text = [
-    `Hei ${p.name}!`, '',
-    KVITTERING, '', SPAM, '',
-    'KURSET', ...kursLinjer, '', 'Datoer:', ...datoer.map((d) => `- ${d}`), '',
-    'AVBESTILLING', ...AVBESTILLING.map((a) => `- ${a}`), '',
-    'ANGRERETT', ANGRERETT, '', ...ANGRESKJEMA(kurs.tittel), '',
-    `Salgsvilkår: ${VILKAR_URL}`, '',
-    `Selger: ${SELGER}`,
-    'Har du spørsmål, kan du svare på denne e-posten.', '',
-    'Hilsen Studio A',
+    `Hei ${fornavn},`,
+    intro, '',
+    'Slik sikrer du plassen', sikring, '',
+    'Kurset', ...kursLinjer, VEIBESKRIVELSE, '',
+    ...(kurs.huskeliste ? ['Husk å ta med', kurs.huskeliste] : []),
+    'Vi gleder oss til å danse med deg! 🩷', '',
+    'Har du spørsmål? Bare svar på denne e-posten.',
+    'Varm hilsen,', 'Studio A',
+    '– – –', '',
+    'DET PRAKTISKE',
+    'Hvis du må avbestille:', ...AVBESTILLING.map((a) => `* ${a}`), '',
+    `Angrerett: ${ANGRERETT}`, '',
+    ...ANGRESKJEMA(kurs.tittel), '',
+    `Salgsvilkår: ${VILKAR_URL}`,
+    SELGER,
   ].join('\n')
 
-  const ul = (items) => `<ul>${items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
+  const small = 'style="font-size:13px;color:#7a7570"'
   const html = `
-    <p>Hei ${escapeHtml(p.name)}!</p>
-    <p>${escapeHtml(KVITTERING)}</p>
-    <p><em>${escapeHtml(SPAM)}</em></p>
-    <h3>Kurset</h3>${ul(kursLinjer)}
-    <p><strong>Datoer:</strong></p>${ul(datoer)}
-    <h3>Avbestilling</h3>${ul(AVBESTILLING)}
-    <h3>Angrerett</h3><p>${escapeHtml(ANGRERETT)}</p>
-    <p style="border:1px solid #ccc;padding:12px">${ANGRESKJEMA(kurs.tittel).map(escapeHtml).join('<br>')}</p>
-    <p>Salgsvilkår: <a href="${VILKAR_URL}">${VILKAR_URL}</a></p>
-    <p>Selger: ${escapeHtml(SELGER)}</p>
-    <p>Har du spørsmål, kan du svare på denne e-posten.</p>
-    <p>Hilsen Studio A</p>
+    <p>Hei ${escapeHtml(fornavn)},<br>${escapeHtml(intro)}</p>
+    <p><strong>Slik sikrer du plassen</strong><br>${escapeHtml(sikring)}</p>
+    <p><strong>Kurset</strong><br>${kursLinjer.map(escapeHtml).join('<br>')}<br>${escapeHtml(VEIBESKRIVELSE)}</p>
+    ${kurs.huskeliste ? `<p><strong>Husk å ta med</strong><br>${escapeHtml(kurs.huskeliste)}</p>` : ''}
+    <p>Vi gleder oss til å danse med deg! 🩷</p>
+    <p>Har du spørsmål? Bare svar på denne e-posten.</p>
+    <p>Varm hilsen,<br>Studio A</p>
+    <hr style="border:none;border-top:1px solid #ead9d4;margin:28px 0">
+    <p ${small}><strong>Det praktiske</strong></p>
+    <p ${small}>Hvis du må avbestille:</p>
+    <ul ${small}>${AVBESTILLING.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}</ul>
+    <p ${small}>Angrerett: ${escapeHtml(ANGRERETT)}</p>
+    <p ${small.replace('"', '"border:1px solid #ead9d4;padding:10px;')}>${ANGRESKJEMA(kurs.tittel).map(escapeHtml).join('<br>')}</p>
+    <p ${small}>Salgsvilkår: <a href="${VILKAR_URL}">${VILKAR_URL}</a><br>${escapeHtml(SELGER)}</p>
   `
-  return { subject: `Påmelding mottatt: ${kurs.tittel}`, text, html }
+  return { subject: kurs.epostEmne || `Påmelding: ${kurs.tittel}`, text, html }
 }
 
 function studioEpost(kurs, p, now) {
@@ -115,11 +111,10 @@ function studioEpost(kurs, p, now) {
     ['E-post', p.email],
     ['Telefon', p.phone],
     ['Påmeldt', tidspunktTekst(now)],
-    ['Nyhetsbrev', p.nyhetsbrev ? 'Ja' : 'Nei'],
     ['Kurs', `${kurs.tittel} (oppstart ${datoTekst(kurs.datoer[0])})`],
     ['Beløp', `${kurs.pris} kr`],
   ]
-  const paaminnelse = `Husk å sende faktura fra Fiken med forfall ${fakturafrist(kurs, now)}.`
+  const paaminnelse = `Husk å sende faktura fra Fiken med 48 timers betalingsfrist fra du sender den, men forfall senest ${dagenForStart(kurs)} (dagen før kursstart).`
 
   const text = [...linjer.map(([k, v]) => `${k}: ${v}`), '', paaminnelse].join('\n')
   const html = `

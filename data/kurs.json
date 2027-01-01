@@ -3,9 +3,18 @@
   "laerer": "Iryna Derkach",
   "ukedag": "Fredager",
   "tid": "18:00–19:15",
-  "datoer": ["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-05", "2027-02-12", "2027-02-19"],
+  "datoer": [
+    "2027-01-15",
+    "2027-01-22",
+    "2027-01-29",
+    "2027-02-05",
+    "2027-02-12",
+    "2027-02-19"
+  ],
   "sted": "Studio A, Vulkan 30, Oslo",
   "pris": 1450,
   "aldersgrense": 17,
+  "huskeliste": "Har du hæler, ta dem med (maks hælhøyde 5-7 cm). Har du ikke, kom som du er! Ta gjerne med knebeskyttere og vannflaske.",
+  "epostEmne": "Påmelding 6 ukers Heels kurs",
   "full": false
 }
